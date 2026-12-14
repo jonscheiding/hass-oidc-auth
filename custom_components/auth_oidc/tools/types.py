@@ -1,7 +1,7 @@
 """Generic data types"""
 
 # Dict types, to give a type to the stored and passed around data
-from typing import Literal, TypedDict
+from typing import Any, Literal, TypedDict
 
 type UserRole = Literal["system-admin", "system-users", "system-read-only", "invalid"]
 
@@ -25,6 +25,29 @@ class UserDetails(TypedDict):
     # Claims captured from the id_token/userinfo as requested by claims.extra,
     # to be stored on the user's credential. Empty unless configured.
     claims: dict[str, object]
+
+    # Issuer of the identity provider, from its discovery document
+    issuer: str
+
+    # Claims of the ID token, completed with the userinfo claims it lacks
+    claims: dict[str, Any]
+
+
+class OIDCLogin(TypedDict):
+    """What other integrations receive when a user logged in, see SIGNAL_LOGIN"""
+
+    # ID of the Home Assistant user that logged in
+    user_id: str
+
+    # User subject as stored on the credential: sha256(f"{issuer}.{sub}")
+    sub: str
+
+    # Issuer of the identity provider
+    issuer: str
+
+    # Claims of the ID token, completed with the userinfo claims it lacks.
+    # Holds the subject as issued by the identity provider in 'sub'.
+    claims: dict[str, Any]
 
 
 class OIDCFlow(TypedDict):
