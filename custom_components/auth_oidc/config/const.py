@@ -9,6 +9,9 @@ from typing import Any
 
 DEFAULT_TITLE = "OpenID Connect (SSO)"
 DOMAIN = "auth_oidc"
+
+# Dispatcher signal sent when a user logged in, for other integrations to listen to.
+SIGNAL_LOGIN = "auth_oidc_login"
 REPO_ROOT_URL = "https://github.com/christiaangoossens/hass-oidc-auth/tree/v1.4.0"
 
 ## ===
@@ -19,6 +22,7 @@ CLIENT_ID = "client_id"
 CLIENT_SECRET = "client_secret"
 DISCOVERY_URL = "discovery_url"
 DISPLAY_NAME = "display_name"
+ICON_URL = "icon_url"
 ID_TOKEN_SIGNING_ALGORITHM = "id_token_signing_alg"
 GROUPS_SCOPE = "groups_scope"
 ADDITIONAL_SCOPES = "additional_scopes"
@@ -51,6 +55,11 @@ MAP_GROUPS_TO_ROLES = "map_groups_to_roles"
 
 REQUIRED_SCOPES = "openid profile"
 DEFAULT_ID_TOKEN_SIGNING_ALGORITHM = "RS256"
+
+# The icon shown on the pages this integration serves, unless another one is
+# configured. Served from the bundled brand folder, with a cache buster as the
+# file is cached by browsers.
+DEFAULT_ICON_URL = "/static/auth_oidc/icon.png?v=2"
 
 DEFAULT_GROUPS_SCOPE = "groups"
 DEFAULT_ADMIN_GROUP = "admins"
